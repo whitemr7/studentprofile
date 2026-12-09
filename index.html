@@ -58,6 +58,9 @@ h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5
 .modal h3,.modal .role,.modal p{animation:rise .5s .25s both}
 .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px rgba(124,92,214,.25);transition:transform .3s}
 .x:hover{transform:rotate(90deg)}
+.btn{display:inline-block;margin-top:22px;padding:12px 30px;border-radius:99px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;font:600 1rem 'Outfit',sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(124,58,237,.4);animation:rise .5s .6s both;transition:transform .3s,box-shadow .3s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px) scale(1.05);box-shadow:0 16px 32px rgba(124,58,237,.5)}
+.btn:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.card{opacity:1;transform:none}}
 </style>
 </head>
@@ -76,6 +79,7 @@ h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5
     <div class="role" id="mRole"></div>
     <p id="mBio"></p>
     <div class="tags" id="mTags"></div>
+    <a class="btn" id="mLink" target="_blank" rel="noopener noreferrer" style="display:none"></a>
   </div>
 </div>
 <script>
@@ -94,6 +98,17 @@ const hairs=['#3b2a20','#1f1722','#4a2f27','#2a1d1a','#5a3a2a','#241a2e','#3b2a2
 const hijabs=[null,null,'#7c5cd6',null,'#9b7bf0','#6d47c9','#b49af7',null];
 /* Unsplash CDN photos. Paste any Unsplash image id here; leave '' to keep the drawn avatar. */
 const photos=['photo-1494790108377-be9c29b29330','photo-1438761681033-6461ffad8d80','photo-1524504388940-b1c1722653e1','photo-1544005313-94ddf0286df2','photo-1517841905240-472988babdf9','photo-1531746020798-e6953c6e8e04','photo-1488426862026-3ee34a7d66df','photo-1534528741775-53994a69daeb'];
+/* One button per student (same order as the cards). null = no button. */
+const links=[
+{l:'TikTok',u:'https://www.tiktok.com/in/about'},
+null,
+{l:'TikTok',u:'https://www.tiktok.com/@_smahhh?_r=1&_t=ZS-9C57WVwLn2l'},
+{l:'TikTok',u:'https://www.tiktok.com/@mhdyya_?_r=1&_t=ZS-9C57M68bKjp'},
+{l:'View Project',u:'https://saba-qalandari.github.io/Carpet.-Center/'},
+{l:'Instagram',u:'https://www.instagram.com/_syeda_eman_313?dmpr=MWwxMmlxNjR2d3gwaA=='},
+null,
+{l:'View Project',u:'https://masoomaalee.github.io/skybook/'}
+];
 const photo=i=>photos[i]?`<img src="https://images.unsplash.com/${photos[i]}?auto=format&fit=crop&crop=faces&w=300&h=300&q=80" alt="" loading="lazy" onerror="this.remove()">`:'';
 function avatar(i){
   const sk=skins[i],h=hairs[i],hj=hijabs[i];
@@ -119,6 +134,8 @@ function open(s,btn){
   av.innerHTML=avatar(students.indexOf(s));
   av.style.setProperty('--c1',s.c[0]);av.style.setProperty('--c2',s.c[1]);
   $('mName').textContent=s.n;$('mRole').textContent=s.r;$('mBio').textContent=s.b;$('mTags').innerHTML=tagsHTML(s.q);
+  const L=links[students.indexOf(s)],a=$('mLink');
+  if(L){a.href=L.u;a.textContent=L.l;a.style.display='inline-block'}else{a.removeAttribute('href');a.style.display='none'}
   ov.classList.add('open');ov.setAttribute('aria-hidden','false');$('close').focus();
 }
 function close(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');if(last)last.focus()}
