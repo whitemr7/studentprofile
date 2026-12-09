@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Freelancing Students Profiles</title>
+<meta name="claude:search" content="A dashboard of glassmorphism profile cards for a class of freelancing students. Click a card to open an animated detail view with the student's role, bio and qualities. Light purple and white gradient theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --ink:#2b1d4a; --muted:#6d5e91; --violet:#8b5cf6; --lilac:#c4b0f5; --mist:#ede6fc;
+  --glass:rgba(255,255,255,.55); --glass-b:rgba(255,255,255,.85);
+  --shadow:0 12px 40px rgba(124,92,214,.18);
+  --bg:linear-gradient(160deg,#d9c9fa 0%,#ece3fd 45%,#ffffff 100%);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#2b1d4a;--muted:#6d5e91}
+}
+:root[data-theme="dark"]{--ink:#2b1d4a;--muted:#6d5e91}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg) fixed;color:var(--ink);font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.o1{width:340px;height:340px;background:#b794f6;top:-80px;left:-80px;opacity:.55}
+.o2{width:300px;height:300px;background:#e0c8ff;bottom:5%;right:-60px;opacity:.7;animation-delay:-6s}
+@keyframes float{50%{transform:translate(30px,40px) scale(1.1)}}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:56px 20px 64px}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.1;margin:0 0 12px;text-align:center;background:linear-gradient(90deg,#5b34c9,#9b6cf5,#5b34c9);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.sub{text-align:center;color:var(--muted);margin:0 0 44px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:22px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 18px 24px;border-radius:26px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);opacity:0;transform:translateY(34px) scale(.94);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s}
+.card.in{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.card.in:hover,.card.in:focus-visible{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 50px rgba(124,92,214,.32)}
+.card:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.card:active{transform:scale(.96)!important}
+.av{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font:700 2rem 'Fraunces',serif;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 0 5px rgba(255,255,255,.7),0 8px 20px rgba(124,92,214,.3);margin-bottom:8px;overflow:hidden}.av{position:relative}.av svg,.av img{width:100%;height:100%;display:block}.av img{position:absolute;inset:0;object-fit:cover}
+.card h2{margin:0;font-size:1.2rem;font-weight:600}
+.role{color:var(--violet);font-weight:500;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.tag{font-size:.75rem;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.7);color:var(--muted);border:1px solid rgba(196,176,245,.5)}
+/* modal */
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(60,35,110,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.overlay.open{opacity:1;visibility:visible}
+.modal{position:relative;width:min(440px,100%);max-height:90vh;overflow:auto;text-align:center;padding:40px 28px 32px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(237,230,252,.8));border:1px solid #fff;box-shadow:0 30px 80px rgba(80,50,160,.4);transform:scale(.6) translateY(40px) rotate(-3deg);transition:transform .5s cubic-bezier(.2,1.2,.3,1)}
+.overlay.open .modal{transform:none}
+.modal .av{width:116px;height:116px;font-size:2.7rem;animation:pop .7s .15s both cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+.modal h3{font:700 1.8rem 'Fraunces',serif;margin:8px 0 2px}
+.modal .role{font-size:1.05rem}
+.modal p{color:var(--muted);line-height:1.6;margin:16px 0}
+.modal .tags{justify-content:center}
+.modal .tag{background:var(--violet);color:#fff;border:0;font-size:.82rem;padding:6px 14px;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.modal h3,.modal .role,.modal p{animation:rise .5s .25s both}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px rgba(124,92,214,.25);transition:transform .3s}
+.x:hover{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<main>
+  <h1>Freelancing Students Profiles</h1>
+  <p class="sub">Tap a card to meet each student</p>
+  <section class="grid" id="grid"></section>
+</main>
+<div class="overlay" id="ov" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button class="x" id="close" aria-label="Close">×</button>
+    <div class="av" id="mAv"></div>
+    <h3 id="mName"></h3>
+    <div class="role" id="mRole"></div>
+    <p id="mBio"></p>
+    <div class="tags" id="mTags"></div>
+  </div>
+</div>
+<script>
+const students=[
+{n:"Rabia",r:"Photographer",q:["Creative eye","Detail-focused","Patient"],b:"Rabia captures moments with a sharp eye for light and emotion. She turns everyday scenes into stories worth remembering.",c:["#a78bfa","#7c3aed"]},
+{n:"Sadaf Naz",r:"Lawyer & Web Developer",q:["Analytical","Logical thinker","Problem solver"],b:"Sadaf blends legal reasoning with clean code. She builds websites with the same precision she brings to an argument.",c:["#c084fc","#6d28d9"]},
+{n:"Masooma Batool",r:"Surgeon",q:["Steady hands","Calm under pressure","Dedicated"],b:"Masooma is committed to healing and precision. Her focus and composure make her a trusted voice in any team.",c:["#d8b4fe","#8b5cf6"]},
+{n:"Mehdia",r:"Photographer",q:["Artistic","Visual storyteller","Keen observer"],b:"Mehdia finds beauty in small details. Her photos balance color, composition and mood with a natural touch.",c:["#b79cf7","#7048e8"]},
+{n:"Saba Fatima",r:"Psychologist",q:["Fast learner","Empathetic","Great listener"],b:"Saba understands people and picks up new ideas quickly. She brings warmth and insight to every conversation.",c:["#c9b3fb","#9061f9"]},
+{n:"Hameda",r:"Teacher",q:["Patient","Clear communicator","Encouraging"],b:"Hameda makes hard topics feel simple. She guides others with kindness and helps everyone grow in confidence.",c:["#a78bfa","#8648d8"]},
+{n:"Muhaddesa",r:"Electrical Engineer & Class Cashier",q:["Technical mind","Trustworthy","Well organised"],b:"Muhaddesa solves technical problems and keeps the class funds in order. Her honesty and discipline are valued by everyone.",c:["#d0b8fc","#6f3fd6"]},
+{n:"Masooma Ali",r:"Graphic Designer",q:["Fast learner","Adaptive","Imaginative"],b:"Masooma turns ideas into bold, clear visuals. She adapts to any brief and learns new tools with ease.",c:["#bda2f9","#7c3aed"]}
+];
+const skins=['#f3c9a8','#e8b48f','#f6d2b6','#dba57e','#f0bf9c','#e9b98f','#f4cdb0','#e2ad86'];
+const hairs=['#3b2a20','#1f1722','#4a2f27','#2a1d1a','#5a3a2a','#241a2e','#3b2a20','#1f1722'];
+const hijabs=[null,null,'#7c5cd6',null,'#9b7bf0','#6d47c9','#b49af7',null];
+/* Unsplash CDN photos. Paste any Unsplash image id here; leave '' to keep the drawn avatar. */
+const photos=['photo-1494790108377-be9c29b29330','photo-1438761681033-6461ffad8d80','photo-1524504388940-b1c1722653e1','photo-1544005313-94ddf0286df2','photo-1517841905240-472988babdf9','photo-1531746020798-e6953c6e8e04','photo-1488426862026-3ee34a7d66df','photo-1534528741775-53994a69daeb'];
+const photo=i=>photos[i]?`<img src="https://images.unsplash.com/${photos[i]}?auto=format&fit=crop&crop=faces&w=300&h=300&q=80" alt="" loading="lazy" onerror="this.remove()">`:'';
+function avatar(i){
+  const sk=skins[i],h=hairs[i],hj=hijabs[i];
+  const back=hj?`<path d="M50 14C28 14 22 34 22 52C22 70 14 78 10 100H90C86 78 78 70 78 52C78 34 72 14 50 14Z" fill="${hj}"/>`:`<path d="M50 14C28 14 24 36 24 54C24 74 18 82 16 96H84C82 82 76 74 76 54C76 36 72 14 50 14Z" fill="${h}"/>`;
+  const front=hj?`<path d="M32 42C36 28 64 28 68 42C62 35 38 35 32 42Z" fill="${hj}"/>`:`<path d="M30 46C30 26 70 26 70 46C62 36 44 34 30 46Z" fill="${h}"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 100Q14 70 50 68Q86 70 92 100Z" fill="#f5f0ff"/>${back}<rect x="44" y="58" width="12" height="14" rx="4" fill="${sk}"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="${sk}"/>${front}<circle cx="43" cy="47" r="1.9" fill="#2b1d4a"/><circle cx="57" cy="47" r="1.9" fill="#2b1d4a"/><circle cx="40" cy="53" r="3" fill="#f19aa6" opacity=".35"/><circle cx="60" cy="53" r="3" fill="#f19aa6" opacity=".35"/><path d="M44.5 55.5Q50 60 55.5 55.5" stroke="#b5656b" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>${photo(i)}`;
+}
+const $=id=>document.getElementById(id), grid=$('grid'), ov=$('ov');
+let last=null;
+const tagsHTML=q=>q.map((t,i)=>`<span class="tag" style="animation-delay:${.35+i*.1}s">${t}</span>`).join('');
+students.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='card';
+  b.style.setProperty('--c1',s.c[0]);b.style.setProperty('--c2',s.c[1]);
+  b.innerHTML=`<div class="av">${avatar(i)}</div><h2>${s.n}</h2><div class="role">${s.r}</div><div class="tags">${s.q.slice(0,2).map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+  b.onclick=()=>open(s,b);
+  grid.appendChild(b);
+  setTimeout(()=>b.classList.add('in'),150+i*110);
+});
+function open(s,btn){
+  last=btn;
+  const av=$('mAv');
+  av.innerHTML=avatar(students.indexOf(s));
+  av.style.setProperty('--c1',s.c[0]);av.style.setProperty('--c2',s.c[1]);
+  $('mName').textContent=s.n;$('mRole').textContent=s.r;$('mBio').textContent=s.b;$('mTags').innerHTML=tagsHTML(s.q);
+  ov.classList.add('open');ov.setAttribute('aria-hidden','false');$('close').focus();
+}
+function close(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');if(last)last.focus()}
+$('close').onclick=close;
+ov.onclick=e=>{if(e.target===ov)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
