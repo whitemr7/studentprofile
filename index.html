@@ -42,6 +42,17 @@ h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5
 .role{color:var(--violet);font-weight:500;font-size:.95rem}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
 .tag{font-size:.75rem;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.7);color:var(--muted);border:1px solid rgba(196,176,245,.5)}
+.active{margin-top:64px;padding:38px 24px 42px;border-radius:30px;text-align:center;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);opacity:0;transform:translateY(44px);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.3,1.1)}
+.active.in{opacity:1;transform:none}
+.active h2{font:700 clamp(1.7rem,4.5vw,2.4rem) 'Fraunces',serif;margin:0 0 12px}
+.topic{display:inline-block;padding:6px 16px;border-radius:99px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;font-size:.85rem;font-weight:500;margin-bottom:10px}
+.active p{color:var(--muted);margin:0 0 28px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid rgba(196,176,245,.6);box-shadow:0 6px 18px rgba(124,92,214,.15);font-weight:500;opacity:0;transform:scale(.6) translateY(16px);transition:opacity .5s var(--d),transform .6s var(--d) cubic-bezier(.2,1.4,.4,1),box-shadow .3s}
+.active.in .chip{opacity:1;transform:none}
+.chip:hover{transform:translateY(-4px) scale(1.04)!important;box-shadow:0 12px 26px rgba(124,92,214,.3)}
+.chip i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 1rem 'Fraunces',serif;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.chip small{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:99px;background:#ede6fc;color:#6d47c9}
 /* modal */
 .overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(60,35,110,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .overlay.open{opacity:1;visibility:visible}
@@ -68,8 +79,14 @@ h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(2rem,5.5
 <div class="orb o1"></div><div class="orb o2"></div>
 <main>
   <h1>Freelancing Students Profiles</h1>
-  <p class="sub">Tap on each cards</p>
+  <p class="sub">Tap a card to meet each student</p>
   <section class="grid" id="grid"></section>
+  <section class="active" id="active">
+    <h2>Active Students</h2>
+    <span class="topic">Learned Domain Management</span>
+    <p>Students who completed the domain management training</p>
+    <div class="chips" id="chips"></div>
+  </section>
 </main>
 <div class="overlay" id="ov" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
@@ -128,6 +145,13 @@ students.forEach((s,i)=>{
   grid.appendChild(b);
   setTimeout(()=>b.classList.add('in'),150+i*110);
 });
+const activeStudents=[{n:'Hameda'},{n:'Saba Fatima'},{n:'Muhaddesa'},{n:'Masooma Ali'},{n:'Zahra',isNew:true}];
+$('chips').innerHTML=activeStudents.map((a,i)=>{
+  const s=students.find(x=>x.n===a.n),c=s?s.c:['#c4b0f5','#8b5cf6'];
+  return `<div class="chip" style="--d:${.3+i*.12}s;--c1:${c[0]};--c2:${c[1]}"><i>${a.n[0]}</i>${a.n}${a.isNew?'<small>New</small>':''}</div>`;
+}).join('');
+{const box=$('active');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){box.classList.add('in');io.disconnect()}},{threshold:.25});io.observe(box)}else box.classList.add('in')}
 function open(s,btn){
   last=btn;
   const av=$('mAv');
